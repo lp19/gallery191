@@ -5,44 +5,49 @@
 <h1 align="center">gallery191</h1>
 
 <p align="center">
-  <b>As tuas fotos, por álbuns e pelo mundo.</b><br>
-  Vê o que tens no iPhone, exporta só o que escolheres e gera um mapa das tuas viagens.<br>
+  <b>Your photos, by album and across the world.</b><br>
+  Browse what's on your iPhone, export only what you choose, and generate a map of your travels.<br>
   Windows · Linux
 </p>
 
-<p align="center">
-  <img src="docs/mapa.png" width="780" alt="Mapa interativo das fotos">
-</p>
-
-> Todas as imagens deste README usam **dados de exemplo inventados**. A app corre inteiramente no teu computador:
-> as fotos e a sua localização nunca são enviadas para lado nenhum.
-
-## O que faz
-
-- **Vê antes de copiar.** Liga o iPhone por cabo e as fotos aparecem em segundos, com miniaturas, sem esperar por backups.
-- **Escolhe o que queres:** uma foto, várias, um álbum ou tudo. Os álbuns do iPhone viram pastas.
-- **Mantém as datas.** Cada ficheiro fica com a data em que foi tirado; Live Photos levam o vídeo junto.
-- **Exportação segura.** Não duplica se repetires, escreve um `manifesto.csv` com SHA-256 e o iPhone nunca é alterado (só leitura).
-- **Vê o resultado por álbuns** dentro da app, no fim da exportação.
-- **Mapa das fotos, offline.** Grupos de fotos com miniatura, países visitados realçados e os sítios mais fotografados com nome.
-- **Imagem do mapa** para imprimir (A4/A3 a 300 dpi) ou usar como fundo de ecrã (Full HD, 4K), nos estilos *Papel*, *Noite* e *Minimal*.
+<p align="center"><b>English</b> · <a href="README.pt.md">Português</a></p>
 
 <p align="center">
-  <img src="docs/cartaz-papel.jpg" width="31%" alt="Cartaz, estilo Papel">
-  <img src="docs/cartaz-noite.jpg" width="31%" alt="Cartaz, estilo Noite">
-  <img src="docs/fundo-ecra-papel.jpg" width="31%" alt="Fundo de ecrã, estilo Papel">
+  <img src="docs/mapa.png" width="780" alt="Interactive photo map">
 </p>
 
-## Instalar
+> Every image in this README uses **made-up sample data**. The app runs entirely on your computer:
+> your photos and their locations are never sent anywhere.
+>
+> The app itself is in Portuguese (European) for now.
+
+## What it does
+
+- **Look before you copy.** Plug in the iPhone and your photos show up in seconds, with thumbnails, without waiting for a backup.
+- **Pick what you want:** one photo, several, a whole album, or everything. iPhone albums become folders.
+- **Keeps the dates.** Every file gets the date it was taken; Live Photos bring their video along.
+- **Safe export.** Re-running never duplicates, a `manifesto.csv` with SHA-256 is written, and the iPhone is never modified (read-only).
+- **Browse the result by album** inside the app once the export is done.
+- **Offline photo map.** Photo clusters with thumbnails, visited countries highlighted, and your most photographed places named.
+- **Map image** to print (A4/A3 at 300 dpi) or use as a wallpaper (Full HD, 4K), in *Paper*, *Night* and *Minimal* styles.
+
+<p align="center">
+  <img src="docs/cartaz-papel.jpg" width="31%" alt="Poster, Paper style">
+  <img src="docs/cartaz-noite.jpg" width="31%" alt="Poster, Night style">
+  <img src="docs/fundo-ecra-papel.jpg" width="31%" alt="Wallpaper, Paper style">
+</p>
+
+## Install
 
 ### Windows
 
-1. Instala a app **Apple Devices** (Microsoft Store) ou o **iTunes**. Fornecem o serviço USB da Apple, que não pode ser
-   distribuído com a app. O instalador do gallery191 avisa se faltar e oferece abrir a Store.
-2. Corre o `gallery191-Setup-x.y.z.exe`. O instalador é gerado pelo workflow
-   [`windows.yml`](.github/workflows/windows.yml) (Actions → *Windows installer* → *Run workflow*) e traz tudo o resto.
+1. Install **Apple Devices** (Microsoft Store) or **iTunes**. They provide Apple's USB service, which can't be
+   bundled with the app. The gallery191 installer warns you if it's missing and offers to open the Store.
+2. Run `gallery191-Setup-x.y.z.exe`. The installer is built by the
+   [`windows.yml`](.github/workflows/windows.yml) workflow (Actions → *Windows installer* → *Run workflow*) and
+   includes everything else.
 
-Para correr a partir do código, com [Python 3.12+](https://www.python.org/downloads/):
+To run from source, with [Python 3.12+](https://www.python.org/downloads/):
 ```powershell
 py -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
@@ -56,62 +61,64 @@ sudo apt install usbmuxd python3-venv python3-pyqt5      # Debian, Ubuntu, Kali
 git clone https://github.com/lp19/gallery191.git && cd gallery191
 python3 -m venv --system-site-packages .venv
 .venv/bin/pip install -r requirements.txt
-./gallery191                                              # abre a interface gráfica
+./gallery191                                              # opens the GUI
 ```
 
-O arranque `./gallery191` usa sozinho o `.venv`. Em Fedora/Arch, instala `usbmuxd` e o PyQt5 com o gestor de pacotes da distribuição.
+`./gallery191` picks up the `.venv` by itself. On Fedora/Arch, install `usbmuxd` and PyQt5 with your distribution's package manager.
 
-### Primeira ligação
+### First connection
 
-Liga o iPhone por cabo, desbloqueia-o e toca em **Confiar neste computador**. Se o backup do iPhone tiver palavra-passe
-(backup encriptado), a app pede-a só quando precisar de abrir o backup. É a tua palavra-passe do iTunes/Finder e não pode
-ser recuperada se a perderes.
+Plug in the iPhone, unlock it and tap **Trust This Computer**. If the iPhone backup is password-protected
+(encrypted backup), the app asks for the password only when it needs to open the backup. It's your own iTunes/Finder
+backup password and cannot be recovered if you lose it.
 
-## Como funciona
+## How it works
 
-1. **Ver já (USB).** Ao ligar, as fotos aparecem logo, por ano e mês.
-2. **Álbuns (em segundo plano).** Faz-se um backup incremental; no fim, a vista passa a ter os álbuns reais e a tua
-   seleção mantém-se.
-3. **Escolha.** Árvore de álbuns e grelha de miniaturas. Marcar um álbum copia as suas fotos para a pasta desse álbum;
-   marcar uma foto em *Todas as fotos* copia-a para todos os álbuns a que pertence.
-4. **Exportação.** Copia a seleção, acerta as datas e escreve o `manifesto.csv`.
-5. **Mapa.** Arrasta, faz zoom com a roda e clica num grupo para ver e marcar essas fotos. O estilo muda no seletor
-   *Estilo*. As fotos só no iCloud aparecem a cinzento e não se podem exportar.
+1. **Instant view (USB).** On connect, photos appear right away, grouped by year and month.
+2. **Albums (in the background).** An incremental backup runs; when it finishes, the view switches to your real albums
+   and your selection is kept.
+3. **Choose.** Album tree plus thumbnail grid. Ticking an album copies its photos to that album's folder; ticking a
+   photo under *All photos* copies it to every album it belongs to.
+4. **Export.** Copies the selection, fixes the dates and writes `manifesto.csv`.
+5. **Map.** Drag, zoom with the wheel, click a cluster to see and tick those photos. Change the look with the *Estilo*
+   (style) selector. iCloud-only photos are shown greyed out and can't be exported.
 
-## Linha de comandos
+## Command line
 
 ```bash
-gallery191                                              # interface gráfica
-gallery191 --usb --listar                               # ver os álbuns direto do iPhone
+gallery191                                              # graphical interface
+gallery191 --usb --listar                               # list albums straight from the iPhone
 gallery191 --backup ~/iPhoneBackup/<UDID> --listar
 gallery191 --saida ~/Fotos --album "Férias" --album "Viagens/Itália"
-gallery191 --saida ~/Fotos                              # tudo
-gallery191 --help                                       # todas as opções
+gallery191 --saida ~/Fotos                              # everything
+gallery191 --help                                       # all options
 ```
 
-## Estado do projeto
+(`--listar` = list, `--saida` = output folder, `--album` = album to export.)
 
-- Testado em **Linux** (Kali), com um iPhone real e com backups sintéticos.
-- **Windows:** o instalador e o workflow ainda não foram testados num Windows real. Relatos e correções são bem-vindos.
-- **macOS:** deve funcionar a partir do código (o serviço USB já vem no sistema), mas não foi testado.
-- O gallery191 não é afiliado à Apple. iPhone e iTunes são marcas da Apple Inc.
+## Project status
 
-## Desenvolvimento
+- Tested on **Linux** (Kali), with a real iPhone and with synthetic backups.
+- **Windows:** the installer and workflow haven't been tested on a real Windows machine yet. Reports and fixes are welcome.
+- **macOS:** should work from source (the USB service ships with the OS), but it hasn't been tested.
+- gallery191 is not affiliated with Apple. iPhone and iTunes are trademarks of Apple Inc.
+
+## Development
 
 ```bash
-.venv/bin/python -I -m unittest discover -s tests       # testes
-.venv/bin/python -I tests/smoke_gui.py                  # interface sem ecrã
-.venv/bin/python -I tests/smoke_gui_quick.py            # as duas fases (USB simulado)
-.venv/bin/python gallery191 --self-test                 # confirma dependências (também corre no .exe)
-pyinstaller packaging/iphone_fotos.spec                 # executável; instalador: ISCC packaging/installer.iss
+.venv/bin/python -I -m unittest discover -s tests       # tests
+.venv/bin/python -I tests/smoke_gui.py                  # headless GUI
+.venv/bin/python -I tests/smoke_gui_quick.py            # two-phase flow (simulated USB)
+.venv/bin/python gallery191 --self-test                 # checks dependencies (also runs in the .exe)
+pyinstaller packaging/iphone_fotos.spec                 # executable; installer: ISCC packaging/installer.iss
 ```
 
-Estrutura: `iphone_fotos/` (código), `iphone_fotos/gui/` (interface e mapa), `packaging/` (PyInstaller e Inno Setup),
-`tools/` (geração do mapa de base e do ícone), `tests/`. O script original está em `legacy/`.
+Layout: `iphone_fotos/` (code), `iphone_fotos/gui/` (interface and map), `packaging/` (PyInstaller and Inno Setup),
+`tools/` (base-map and icon generation), `tests/`. The original script is in `legacy/`.
 
-## Créditos e licenças
+## Credits and licences
 
-- Código: [MIT](LICENSE).
-- Mapa de base: [Natural Earth](https://www.naturalearthdata.com), domínio público (`tools/build_basemap.py` regenera-o).
-- Tipo de letra: [Lato](https://www.latofonts.com), SIL Open Font License (`iphone_fotos/resources/fonts/OFL.txt`).
-- Ligação ao iPhone: [pymobiledevice3](https://github.com/doronz88/pymobiledevice3).
+- Code: [MIT](LICENSE).
+- Base map: [Natural Earth](https://www.naturalearthdata.com), public domain (`tools/build_basemap.py` regenerates it).
+- Font: [Lato](https://www.latofonts.com), SIL Open Font License (`iphone_fotos/resources/fonts/OFL.txt`).
+- iPhone connection: [pymobiledevice3](https://github.com/doronz88/pymobiledevice3).
