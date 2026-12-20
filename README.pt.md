@@ -41,8 +41,8 @@
 
 1. Instala a app **Apple Devices** (Microsoft Store) ou o **iTunes**. Fornecem o serviço USB da Apple, que não pode ser
    distribuído com a app. O instalador do gallery191 avisa se faltar e oferece abrir a Store.
-2. Corre o `gallery191-Setup-x.y.z.exe`. O instalador é gerado pelo workflow
-   [`windows.yml`](.github/workflows/windows.yml) (Actions → *Windows installer* → *Run workflow*) e traz tudo o resto.
+2. Descarrega o `gallery191-Setup-x.y.z.exe` na página de [Releases](https://github.com/lp19/gallery191/releases) e corre-o.
+   Traz tudo o resto. (Gerado pelo workflow [`release.yml`](.github/workflows/release.yml).)
 
 Para correr a partir do código, com [Python 3.12+](https://www.python.org/downloads/):
 ```powershell
@@ -53,6 +53,13 @@ py -m venv .venv
 
 ### Linux
 
+**Já pronto:** descarrega o `gallery191-x.y.z-linux-x86_64.tar.gz` em [Releases](https://github.com/lp19/gallery191/releases) e depois:
+```bash
+sudo apt install usbmuxd                                  # Debian, Ubuntu, Kali
+tar xzf gallery191-*-linux-x86_64.tar.gz && ./gallery191/gallery191
+```
+
+**A partir do código:**
 ```bash
 sudo apt install usbmuxd python3-venv python3-pyqt5      # Debian, Ubuntu, Kali
 git clone https://github.com/lp19/gallery191.git && cd gallery191

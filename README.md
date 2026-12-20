@@ -43,9 +43,8 @@
 
 1. Install **Apple Devices** (Microsoft Store) or **iTunes**. They provide Apple's USB service, which can't be
    bundled with the app. The gallery191 installer warns you if it's missing and offers to open the Store.
-2. Run `gallery191-Setup-x.y.z.exe`. The installer is built by the
-   [`windows.yml`](.github/workflows/windows.yml) workflow (Actions → *Windows installer* → *Run workflow*) and
-   includes everything else.
+2. Download `gallery191-Setup-x.y.z.exe` from the [Releases](https://github.com/lp19/gallery191/releases) page and run it.
+   It includes everything else. (Built by the [`release.yml`](.github/workflows/release.yml) workflow.)
 
 To run from source, with [Python 3.12+](https://www.python.org/downloads/):
 ```powershell
@@ -56,6 +55,13 @@ py -m venv .venv
 
 ### Linux
 
+**Ready-made:** download `gallery191-x.y.z-linux-x86_64.tar.gz` from [Releases](https://github.com/lp19/gallery191/releases), then:
+```bash
+sudo apt install usbmuxd                                  # Debian, Ubuntu, Kali
+tar xzf gallery191-*-linux-x86_64.tar.gz && ./gallery191/gallery191
+```
+
+**From source:**
 ```bash
 sudo apt install usbmuxd python3-venv python3-pyqt5      # Debian, Ubuntu, Kali
 git clone https://github.com/lp19/gallery191.git && cd gallery191
