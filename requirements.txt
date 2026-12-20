@@ -1,0 +1,5 @@
+PyQt5>=5.15
+Pillow>=10
+pillow-heif>=0.16          # miniaturas de fotos HEIC
+pymobiledevice3>=11        # ligação ao iPhone por USB (Windows, Linux, macOS)
+iphone_backup_decrypt      # backups encriptados

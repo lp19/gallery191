@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Arranque do gallery191. Se existir o ambiente .venv do projeto, usa-o (é lá que estão as dependências)."""
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+VENV_PY = HERE / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+if VENV_PY.exists() and Path(sys.prefix).resolve() != (HERE / ".venv").resolve():
+    os.execv(str(VENV_PY), [str(VENV_PY), str(Path(__file__).resolve()), *sys.argv[1:]])
+
+sys.path.insert(0, str(HERE))
+from iphone_fotos.cli import main  # noqa: E402
+
+raise SystemExit(main())
