@@ -13,7 +13,7 @@
 <p align="center"><b>English</b> · <a href="README.pt.md">Português</a></p>
 
 <p align="center">
-  <img src="docs/mapa.png" width="780" alt="Interactive photo map">
+  <img src="docs/mapa-noite.png" width="780" alt="Interactive photo map">
 </p>
 
 > Every image in this README uses **made-up sample data**. The app runs entirely on your computer:
@@ -32,9 +32,9 @@
 - **Map image** to print (A4/A3 at 300 dpi) or use as a wallpaper (Full HD, 4K), in *Paper*, *Night* and *Minimal* styles.
 
 <p align="center">
-  <img src="docs/cartaz-papel.jpg" width="31%" alt="Poster, Paper style">
   <img src="docs/cartaz-noite.jpg" width="31%" alt="Poster, Night style">
-  <img src="docs/fundo-ecra-papel.jpg" width="31%" alt="Wallpaper, Paper style">
+  <img src="docs/cartaz-papel.jpg" width="31%" alt="Poster, Paper style">
+  <img src="docs/fundo-ecra-noite.jpg" width="31%" alt="Wallpaper, Night style">
 </p>
 
 ## Install

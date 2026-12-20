@@ -13,7 +13,7 @@
 <p align="center"><a href="README.md">English</a> · <b>Português</b></p>
 
 <p align="center">
-  <img src="docs/mapa.png" width="780" alt="Mapa interativo das fotos">
+  <img src="docs/mapa-noite.png" width="780" alt="Mapa interativo das fotos">
 </p>
 
 > Todas as imagens deste README usam **dados de exemplo inventados**. A app corre inteiramente no teu computador:
@@ -30,9 +30,9 @@
 - **Imagem do mapa** para imprimir (A4/A3 a 300 dpi) ou usar como fundo de ecrã (Full HD, 4K), nos estilos *Papel*, *Noite* e *Minimal*.
 
 <p align="center">
-  <img src="docs/cartaz-papel.jpg" width="31%" alt="Cartaz, estilo Papel">
   <img src="docs/cartaz-noite.jpg" width="31%" alt="Cartaz, estilo Noite">
-  <img src="docs/fundo-ecra-papel.jpg" width="31%" alt="Fundo de ecrã, estilo Papel">
+  <img src="docs/cartaz-papel.jpg" width="31%" alt="Cartaz, estilo Papel">
+  <img src="docs/fundo-ecra-noite.jpg" width="31%" alt="Fundo de ecrã, estilo Noite">
 </p>
 
 ## Instalar
